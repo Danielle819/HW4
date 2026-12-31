@@ -34,6 +34,15 @@ public abstract class myAbstractBattleship extends myAbstractSpaceship {
         this.annualMaintananceCost += this.getWeaponsCost();
     }
 
+    @Override
+    public String toString(){
+        String str = super.toString() + "\n" + 
+        "\tWeaponArray=" + this.weapons;
+
+        return str;
+
+    }
+
 
     
 

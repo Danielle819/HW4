@@ -26,4 +26,6 @@ public interface Spaceship {
 	// The total cost of maintaining the ship for a year.
 	// It is computed in a different way for every kind of ship.
 	public int getAnnualMaintenanceCost();
+
+	public String toString();
 }

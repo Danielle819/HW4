@@ -25,4 +25,12 @@ public class Bomber extends myAbstractBattleship {
 	protected void setAnnualMaintananceCost(){
 		this.annualMaintananceCost = 5000 + this.getWeaponsCost() * (10 - this.numberOfTechnicians) / 10;
 	}
+
+	@Override
+	public String toString(){
+		String str = super.toString() + "\n" +
+		"\tNumberOfTechnitians=" + this.numberOfTechnicians;
+		return str;
+
+	}
 }

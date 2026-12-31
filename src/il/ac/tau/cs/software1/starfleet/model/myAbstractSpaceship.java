@@ -47,6 +47,17 @@ public abstract class myAbstractSpaceship implements Spaceship {
 
     public int numberOfCrewMembers() { return this.crewMembers.size(); }
 
+    @Override
+    public String toString(){
+        String str = this.getClass().getSimpleName() + "\n" +
+        "\tName=" + this.name + "\n" +
+        "\tCommissionYear=" + this.commissionYear + "\n" +
+        "\tMaximalSpeed=" + this.maximalSpeed + "\n" +
+        "\tFirePower=" + this.firePower + "\n" +
+        "\tCrewMembers=" + this.crewMembers.size() + "\n" +
+        "\tAnnualMaintenanceCost=" + this.annualMaintananceCost;
+        return str;
+    }
 
     public static void main(String[] args){
         Set<CrewMember> crew = new HashSet<>();
@@ -87,5 +98,12 @@ public abstract class myAbstractSpaceship implements Spaceship {
         System.out.println(colonialViper.getAnnualMaintenanceCost()); // -> 9150 // 4000 + 550 + 500 * 2 + 3600
         CylonRaider cylonRaider = new CylonRaider("Raider 3", 2056, 3.5f, cylons, weapons);
         System.out.println(cylonRaider.getAnnualMaintenanceCost()); // -> 8750 // 3500 + 550 + 500 * 1 + 4200
+        
+        System.out.println(transportShip);
+        System.out.println(fighter);
+        System.out.println(bomber);
+        System.out.println(stealthCruiser);
+        System.out.println(colonialViper);
+        System.out.println(cylonRaider);
     }
 }

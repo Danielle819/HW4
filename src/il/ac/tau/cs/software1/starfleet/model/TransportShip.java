@@ -30,4 +30,12 @@ public class TransportShip extends myAbstractSpaceship {
 		this.annualMaintananceCost = 3000 + 5 * this.cargoCapacity + 3 * this.passengerCapacity;
 	}
 
+	@Override
+	public String toString(){
+		String str = super.toString() + "\n" + 
+		"\tCargoCapacity=" + this.cargoCapacity + "\n" + 
+		"\tPassengerCapacity=" + this.passengerCapacity;
+		return str;
+	}
+
 }
