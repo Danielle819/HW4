@@ -12,11 +12,15 @@ import java.util.Set;
  * the class inherits from another class after your changes.
  */
 public class StealthCruiser extends Fighter {
-	public static int numberOfCloakingDevices;
+	protected static int numberOfCloakingDevices = 0;
+	protected static List<StealthCruiser> cloakingDevices = new ArrayList<>();
+	
 
 	public StealthCruiser(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, List<Weapon> weapons) {
 		StealthCruiser.numberOfCloakingDevices += 1;
 		super(name, commissionYear, maximalSpeed, crewMembers, weapons);
+		StealthCruiser.updateClockingDevicesAnnualCost();
+		StealthCruiser.cloakingDevices.add(this);
 	}
 	
 	// Creates a stealth cruiser with the standard weapons (see the assignment document)
@@ -30,6 +34,9 @@ public class StealthCruiser extends Fighter {
 	protected void setAnnualMaintananceCost(){
 		super.setAnnualMaintananceCost();
 		this.annualMaintananceCost += StealthCruiser.numberOfCloakingDevices * 50;
+	}
 
+	protected static void updateClockingDevicesAnnualCost(){
+		for (StealthCruiser device: StealthCruiser.cloakingDevices) device.annualMaintananceCost += 50;
 	}
 }

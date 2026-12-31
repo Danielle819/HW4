@@ -4,6 +4,7 @@ package il.ac.tau.cs.software1.starfleet.model;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -29,8 +30,12 @@ public class StarfleetManager {
 	 * Returns a map containing ship type names as keys (the class name) and the number of instances created for each type as values
 	 */
 	public static Map<String, Integer> getInstanceNumberPerClass(Collection<Spaceship> fleet) {
-		// TODO (Question 5): implement
-		return null;
+		Map<String, Integer> freqMap = new HashMap<>();
+		for (Spaceship spaceship : fleet) {
+			String spaceshipType = spaceship.getClass().getSimpleName();
+			freqMap.put(spaceshipType, (freqMap.getOrDefault(spaceshipType, 0) + 1));
+		}		
+		return freqMap;
 
 	}
 
@@ -39,8 +44,9 @@ public class StarfleetManager {
 	 * Returns the total annual maintenance cost of the fleet (which is the sum of maintenance costs of all the fleet's ships)
 	 */
 	public static int getTotalMaintenanceCost (Collection<Spaceship> fleet) {
-		// TODO (Question 6): implement
-		return 0;
+		int totalAnnualCost = 0;
+		for (Spaceship spaceship : fleet) totalAnnualCost += spaceship.getAnnualMaintenanceCost();
+		return totalAnnualCost;
 
 	}
 
