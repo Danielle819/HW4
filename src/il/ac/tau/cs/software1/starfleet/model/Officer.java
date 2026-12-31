@@ -16,4 +16,9 @@ public class Officer extends CrewWoman {
 
 	// The rank of the officer
 	public OfficerRank getRank() { return this.rank; }
+
+	@Override 
+	public String toString(){
+		return super.toString() + "\tRank=" + this.rank;
+	}
 }

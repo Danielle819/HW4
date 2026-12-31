@@ -24,4 +24,10 @@ public abstract class myAbstractCrewMember implements  CrewMember{
         this.age = age;
         this.yearsInService = yearsInService;
     }
+
+    @Override
+    public String toString(){
+        String str = this.getClass().getSimpleName() + "\tName=" + this.name + "\tAge=" + this.age + "\tYearsInService=" +this.yearsInService;
+        return str;
+    }
 }
