@@ -11,6 +11,7 @@ public class Cylon extends myAbstractCrewMember {
 	private int modelNumber;
 
 	public Cylon(String name, int age, int yearsInService, int modelNumber) {
+		this.modelNumber = modelNumber;
 		super(age, yearsInService, name);
 	}
 

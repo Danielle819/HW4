@@ -12,6 +12,8 @@ import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
+import il.ac.tau.cs.software1.starfleet.SampleFleet;
+
 /*
  * Question 10: the tests of StarfleetManager.getAverageAgeOfFleetOfficers.
  *
@@ -53,6 +55,7 @@ class AverageAgeOfOfficersTest {
     // the bug. Give it a name that says what it checks. You may add more than one test.
     @Test
     void q10_myTest() {
-        fail("Question 10: write a test that catches the bug of getAverageAgeOfFleetOfficers");
+        List<Spaceship> fleet = SampleFleet.create();
+        assertEquals(42.66f, StarfleetManager.getAverageAgeOfFleetOfficers(fleet), 0.01f);
     }
 }

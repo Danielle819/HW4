@@ -29,7 +29,7 @@ public class Bomber extends myAbstractBattleship {
 	@Override
 	public String toString(){
 		String str = super.toString() + "\n" +
-		"\tNumberOfTechnitians=" + this.numberOfTechnicians;
+		"\tNumberOfTechnicians=" + this.numberOfTechnicians;
 		return str;
 
 	}

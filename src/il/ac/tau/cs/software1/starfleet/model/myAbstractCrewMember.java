@@ -11,6 +11,7 @@ public abstract class myAbstractCrewMember implements  CrewMember{
 
     @Override
     public boolean equals(Object other){
+        if(!(other instanceof myAbstractCrewMember)) return false;
         return this.name.equals(((myAbstractCrewMember)other).name);
     }
     @Override

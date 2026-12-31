@@ -36,6 +36,7 @@ public abstract class myAbstractSpaceship implements Spaceship {
 
     @Override
     public boolean equals(Object other){
+        if (!(other instanceof myAbstractSpaceship)) return false;
         return this.name.equals(((myAbstractSpaceship)other).name);
     }
     @Override
